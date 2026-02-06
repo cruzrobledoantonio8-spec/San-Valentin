@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: pink;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+    }
+
+    #card {
+      background: white;
+      padding: 40px;
+      border-radius: 20px;
+      width: 340px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      position: relative;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #d6336c;
+      margin-bottom: 25px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #noBtn {
+      background: #ffd6e0;
+      color: #a83250;
+    }
+
+    #msg {
+      color: #c9184a;
+      min-height: 24px;
+    }
+
+    .heart {
+      position: fixed;
+      top: -30px;
+      font-size: 24px;
+      animation: fall 3s linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="card">
+    <h1>¿Quieres ser mi San Valentín? 💖</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Sí 💕</button>
+      <button id="noBtn">No 💔</button>
+    </div>
+
+    <div id="msg"></div>
+  </div>
+
+<script>
+  window.onload = function () {
+
+    var yesBtn = document.getElementById("yesBtn");
+    var noBtn  = document.getElementById("noBtn");
+    var msg    = document.getElementById("msg");
+    var card   = document.getElementById("card");
+
+    var clicks = 0;
+    var maxNoClicks = 6;
+
+    var texts = [
+      "¿Segura segura? 🥺",
+      "Piénsalo otra vez 💭",
+      "Ese botón de sí se ve bonito 😏",
+      "El universo conspira 💫",
+      "No luches contra el amor 💖",
+      "Cada no hace crecer el sí 👀",
+      "Acepta tu destino 💘",
+      "Spoiler: vas a decir que sí 💕"
+    ];
+
+    noBtn.onclick = function () {
+
+      if (clicks >= maxNoClicks) {
+        return;
+      }
+
+      msg.innerText = texts[clicks % texts.length];
+      clicks++;
+
+      // Crecer el botón Sí
+      yesBtn.style.transform = "scale(" + (1 + clicks * 0.25) + ")";
+
+      // A partir del primer No, el botón No empieza a moverse
+      if (clicks === 1) {
+        noBtn.style.position = "absolute";
+      }
+
+      // Mover el botón No
+      var maxX = card.clientWidth - noBtn.offsetWidth;
+      var maxY = card.clientHeight - noBtn.offsetHeight;
+
+      var x = Math.random() * maxX;
+      var y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+
+      // Bloquear el No después de varios intentos
+      if (clicks >= maxNoClicks) {
+        msg.innerText = "El 'No' ya no es una opción 😌💖";
+        noBtn.style.pointerEvents = "none";
+        noBtn.style.opacity = "0.6";
+      }
+    };
+
+    yesBtn.onclick = function () {
+      card.innerHTML =
+        "<h1 style='color:#d6336c;'>¡Sabía que dirías que sí! 🥰💖</h1>" +
+        "<p style='font-size:18px;'>Gracias por hacer este San Valentín especial 💕</p>";
+
+      lluviaDeCorazones();
+    };
+
+    function lluviaDeCorazones() {
+      var intervalo = setInterval(function () {
+        var heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = "💖";
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.fontSize = (20 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(function () {
+          heart.remove();
+        }, 3000);
+      }, 200);
+
+      setTimeout(function () {
+        clearInterval(intervalo);
+      }, 5000);
+    }
+  };
+</script>
+
+</body>
+</html>
